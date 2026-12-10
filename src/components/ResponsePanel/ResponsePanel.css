@@ -14,3 +14,9 @@
     pointer-events: none;
   }
 }
+
+.url-params-anchor {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
