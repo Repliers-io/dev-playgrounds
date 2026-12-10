@@ -30,6 +30,9 @@ import 'react-json-view-lite/dist/index.css'
 import './ResponsePanel.css'
 
 import RequestParser from './components/RequestParser'
+import useUrlParamsHover, {
+  jsonStringValueClass
+} from './components/useUrlParamsHover'
 
 // Format bytes to human-readable size, decimal units as the API reports them
 const formatBytes = (bytes: number): string => {
@@ -89,10 +92,15 @@ const ResponsePanel = ({
     requestBody
   } = response
 
-  const customStyles = { ...defaultStyles, quotesForFieldNames: false }
+  const customStyles = {
+    ...defaultStyles,
+    stringValue: `${defaultStyles.stringValue} ${jsonStringValueClass}`,
+    quotesForFieldNames: false
+  }
   const error = statusCode && statusCode > 200
 
   const requestContainerRef = useRef<HTMLDivElement | null>(null)
+  const urlParamsHover = useUrlParamsHover(json)
 
   const stringify = (data: any) => JSON.stringify(data, null, 2)
 
@@ -316,6 +324,7 @@ const ResponsePanel = ({
           }}
         >
           <Box
+            {...urlParamsHover.handlers}
             sx={{
               flex: 1,
               pr: 1,
@@ -348,6 +357,7 @@ const ResponsePanel = ({
               />
             )}
           </Box>
+          {urlParamsHover.popper}
         </Box>
       </Stack>
     </Box>
