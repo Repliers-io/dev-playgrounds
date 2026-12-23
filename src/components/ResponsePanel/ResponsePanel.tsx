@@ -247,8 +247,17 @@ const ResponsePanel = ({
               </Box>
             </Box>
           )}
-          <Stack spacing={2} direction="row" width="100%" alignItems="center">
-            <Box sx={{ width: 100 }}>
+          <Box
+            sx={{
+              width: '100%',
+              display: 'grid',
+              gridTemplateColumns:
+                'minmax(max-content, 1fr) auto minmax(max-content, 1fr)',
+              alignItems: 'center',
+              columnGap: 2
+            }}
+          >
+            <Box>
               {loading ? (
                 <CircularProgress size={14} />
               ) : (
@@ -278,7 +287,6 @@ const ResponsePanel = ({
               )}
             </Box>
             <Typography
-              flex={1}
               variant="h6"
               textAlign="center"
               fontSize="12px"
@@ -286,12 +294,7 @@ const ResponsePanel = ({
             >
               Response
             </Typography>
-            <Stack
-              spacing={0.5}
-              direction="row"
-              justifyContent="flex-end"
-              sx={{ width: 100 }}
-            >
+            <Stack spacing={0.5} direction="row" justifyContent="flex-end">
               <Tooltip title="Open in new tab" arrow placement="bottom">
                 <IconButton onClick={handleNewWindowClick}>
                   <OpenInNewIcon sx={{ fontSize: 18 }} />
@@ -303,7 +306,7 @@ const ResponsePanel = ({
                 </IconButton>
               </Tooltip>
             </Stack>
-          </Stack>
+          </Box>
         </Stack>
         <Box
           sx={{
